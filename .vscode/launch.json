@@ -1,0 +1,37 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug SQLite with Source Map",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/sqlite3.exe",
+            "args": [":memory:"], 
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "console": "externalTerminal",
+
+            // -----------------------------------------------------------
+            // 核心配置：路径映射
+            // 左边(Key)是调试器以为的位置（根目录）
+            // 右边(Value)是文件的真实位置（ext/fts5 目录）
+            // -----------------------------------------------------------
+            "sourceFileMap": {
+                // 映射 fts5_index.c
+                "${workspaceFolder}/fts5_index.c": "${workspaceFolder}/ext/fts5/fts5_index.c",
+
+                // 建议把 fts5 其他常用的几个文件也加上，以防跳到其他文件时又报错
+                "${workspaceFolder}/fts5_main.c": "${workspaceFolder}/ext/fts5/fts5_main.c",
+                "${workspaceFolder}/fts5_aux.c": "${workspaceFolder}/ext/fts5/fts5_aux.c",
+                "${workspaceFolder}/fts5_buffer.c": "${workspaceFolder}/ext/fts5/fts5_buffer.c",
+                "${workspaceFolder}/fts5_config.c": "${workspaceFolder}/ext/fts5/fts5_config.c",
+                "${workspaceFolder}/fts5_expr.c": "${workspaceFolder}/ext/fts5/fts5_expr.c",
+                "${workspaceFolder}/fts5_hash.c": "${workspaceFolder}/ext/fts5/fts5_hash.c",
+                "${workspaceFolder}/fts5_storage.c": "${workspaceFolder}/ext/fts5/fts5_storage.c",
+                "${workspaceFolder}/fts5_tokenize.c": "${workspaceFolder}/ext/fts5/fts5_tokenize.c",
+                "${workspaceFolder}/fts5_vocab.c": "${workspaceFolder}/ext/fts5/fts5_vocab.c"
+            }
+        }
+    ]
+}
